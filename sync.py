@@ -1,6 +1,11 @@
 
 import queue
 from tqdm import tqdm
+from tqdm.contrib.logging import logging_redirect_tqdm
+
+import logging
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",)
+logger = logging.getLogger(__name__)
 
 def find(dir_src, dir_dst):
 	entries = []
@@ -30,15 +35,17 @@ def copy(src, dst):
 	src.copy(dst)
 
 def sync(dir_src, dir_dst):
+	logger.info(f"start sync {dir_src} to {dir_dst}")
 	entries = find(dir_src, dir_dst)
-	print("find %d files" % len(entries))
+	logger.info(f"find {len(entries)} files")
 	entries2 = [(src, dst) for (src, dst) in entries if check(src, dst)]
 	if len(entries2) == 0:
-		print("find no updated files")
-	else:
-		print("find %d updated files" % len(entries2))
+		logger.info("find no updated files")
+		return
+	logger.info(f"find {len(entries2)} updated files")
+	with logging_redirect_tqdm():
 		for (src, dst) in tqdm(entries2, leave=False):
-			tqdm.write(f"output {dst} from {src}")
+			logger.info(f"output {dst} from {src}")
 			copy(src, dst)
 
 if __name__ == "__main__":
