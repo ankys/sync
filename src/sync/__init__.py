@@ -34,8 +34,7 @@ def copy(src, dst):
 	dst.parent.mkdir(parents=True, exist_ok=True)
 	src.copy(dst)
 
-def sync(dir_src, dir_dst):
-	print("aaa")
+def sync(dir_src, dir_dst, dry_run=False):
 	logger.info(f"start sync {dir_src} to {dir_dst}")
 	entries = find(dir_src, dir_dst)
 	logger.info(f"find {len(entries)} files")
@@ -48,4 +47,5 @@ def sync(dir_src, dir_dst):
 	with logging_redirect_tqdm():
 		for (src, dst) in tqdm(entries2, leave=False):
 			logger.info(f"output {dst} from {src}")
-			copy(src, dst)
+			if not dry_run:
+				copy(src, dst)

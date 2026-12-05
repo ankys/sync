@@ -33,7 +33,7 @@ def test_local():
 def test_googledrive():
 	import pathlib
 	from src.sync import sync
-	import src.helper.googledrive as googledrive
+	import src.sync.helper.googledrive as googledrive
 	filepath_token = "test/credentials/token_googledrive.json"
 	filepath_secret = "test/credentials/client_secret_googledrive.json"
 	folder_id = "1B3nN47AYcagLV3W0Sp-PM4jB2jtPKtrB"
