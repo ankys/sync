@@ -1,6 +1,6 @@
 
-/test/*
-!/test/src
+/test/credentials
+/test/dst
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

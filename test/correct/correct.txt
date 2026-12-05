@@ -1,0 +1,4 @@
+test/dst/a.md
+test/dst/b.md
+test/dst/c/d.md
+test/dst/c/e/f.md
