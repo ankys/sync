@@ -43,6 +43,7 @@ def sync(dir_src, dir_dst):
 		logger.info("find no updated files")
 		return
 	logger.info(f"find {len(entries2)} updated files")
+	entries2.sort(key=lambda entry: entry[1])
 	with logging_redirect_tqdm():
 		for (src, dst) in tqdm(entries2, leave=False):
 			logger.info(f"output {dst} from {src}")
