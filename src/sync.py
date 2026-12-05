@@ -48,9 +48,3 @@ def sync(dir_src, dir_dst):
 		for (src, dst) in tqdm(entries2, leave=False):
 			logger.info(f"output {dst} from {src}")
 			copy(src, dst)
-
-if __name__ == "__main__":
-	import pathlib
-	path_src = "test/src/"
-	path_dst = "test/dst/"
-	sync(pathlib.Path(path_src), pathlib.Path(path_dst))

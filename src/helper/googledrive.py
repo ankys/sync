@@ -1,6 +1,4 @@
 
-# import os.path
-
 import datetime
 import os
 from google.auth.transport.requests import Request
@@ -67,14 +65,3 @@ class Path:
 			done = False
 			while not done:
 				_status, done = downloader.next_chunk()
-
-if __name__ == "__main__":
-	from sync import sync
-	import pathlib
-	filepath_token = "test/credentials/token_googledrive.json"
-	filepath_secret = "test/credentials/client_secret_googledrive.json"
-	folder_id = "1B3nN47AYcagLV3W0Sp-PM4jB2jtPKtrB"
-	dirpath_dst = "test/dst/"
-	service = auth(filepath_token, filepath_secret)
-	sync(Path(service, file_id=folder_id), pathlib.Path(dirpath_dst))
-
